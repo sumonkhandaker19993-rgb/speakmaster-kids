@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SpeakMaster Kids | English Fun</title>
+<meta name="theme-color" content="#ffd23f">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --ink:#33324d;--muted:#6f6d8c;--bg1:#fff6dc;--bg2:#d8f1ff;
+ --orange:#ff7a59;--blue:#3fa7ff;--green:#34c98a;--purple:#9b7bff;--yellow:#ffd23f;--pink:#ff7eb6;
+}
+body{
+ margin:0;color:var(--ink);min-height:100vh;
+ background:linear-gradient(180deg,var(--bg1),var(--bg2));
+ font-family:"Comic Sans MS","Chalkboard SE","Trebuchet MS",Arial,sans-serif;
+ padding-bottom:100px;font-size:18px;
+}
+header{
+ padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;
+ background:#fff;border-bottom:5px solid var(--yellow);
+ border-radius:0 0 26px 26px;box-shadow:0 4px 0 rgba(0,0,0,.06);
+}
+.logo{font-size:24px;font-weight:bold;color:var(--orange)}
+.logo small{display:block;font-size:12px;color:var(--muted);font-weight:normal}
+header select{
+ font-family:inherit;font-size:15px;padding:8px 10px;border-radius:14px;
+ border:3px solid var(--blue);background:#fff;color:var(--ink);max-width:48%;
+}
+.container{max-width:900px;margin:auto;padding:18px}
+.card{
+ background:#fff;padding:22px;border-radius:26px;margin-bottom:18px;
+ box-shadow:0 6px 0 rgba(63,167,255,.25);border:3px solid #fff;
+}
+h1{font-size:30px;margin:6px 0 10px;color:var(--purple)}
+h2{font-size:23px;margin:10px 0}
+h3{font-size:19px;margin:8px 0}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.btn{
+ font-family:inherit;font-size:18px;font-weight:bold;border:0;cursor:pointer;
+ padding:14px 22px;border-radius:20px;margin:6px 6px 6px 0;color:#fff;
+ background:var(--blue);box-shadow:0 5px 0 #2b7fc4;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #2b7fc4}
+.btn.orange{background:var(--orange);box-shadow:0 5px 0 #d4573a}
+.btn.green{background:var(--green);box-shadow:0 5px 0 #1f9d68}
+.btn.purple{background:var(--purple);box-shadow:0 5px 0 #7355d6}
+.btn.ghost{background:#eef3fb;color:var(--muted);box-shadow:0 5px 0 #d3dbe8}
+.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{text-align:center;padding:16px 8px;border-radius:22px;color:#fff;font-weight:bold}
+.stat b{display:block;font-size:34px}
+.s1{background:var(--orange)}.s2{background:var(--blue)}.s3{background:var(--green)}.s4{background:var(--purple)}
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mascot{font-size:80px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.progress{height:20px;background:#e6ecf5;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--yellow),var(--orange));border-radius:20px;transition:width .5s}
+
+/* topics */
+.topic{
+ border:0;font-family:inherit;color:#fff;border-radius:24px;padding:20px 10px;
+ font-size:19px;font-weight:bold;cursor:pointer;text-align:center;
+ box-shadow:0 6px 0 rgba(0,0,0,.18);
+}
+.topic:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.topic span{display:block;font-size:46px;margin-bottom:4px}
+.topic small{display:block;font-weight:normal;font-size:14px;margin-top:4px}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.bubble{display:flex;gap:10px;align-items:flex-end;max-width:92%}
+.bubble .av{font-size:36px}
+.bubble .txt{padding:12px 16px;border-radius:22px;font-size:20px;line-height:1.4}
+.bubble.bot{align-self:flex-start}
+.bubble.bot .txt{background:#e5f3ff;border-bottom-left-radius:6px;cursor:pointer}
+.bubble.me{align-self:flex-end;flex-direction:row-reverse}
+.bubble.me .txt{background:#dcf8ea;border-bottom-right-radius:6px}
+.w{display:inline-block;padding:2px 5px;margin:2px 1px;border-radius:10px;cursor:pointer;border-bottom:3px dotted var(--blue)}
+.w.ok{background:#c9f4de;border-bottom-color:var(--green)}
+.w.miss{background:#ffe1d4;border-bottom-color:var(--orange)}
+.practice{background:#fff9e0;border:4px dashed var(--yellow);border-radius:24px;padding:18px;margin-top:10px}
+.target{font-size:26px;line-height:1.6;margin:8px 0 12px}
+.result{padding:14px;border-radius:18px;background:#f1ecff;margin-top:12px}
+.stars{font-size:34px;letter-spacing:4px}
+.status{min-height:26px;color:var(--purple);font-weight:bold}
+
+/* sounds & words */
+.sec{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
+.sound{
+ width:88px;padding:10px 4px;border-radius:20px;text-align:center;cursor:pointer;color:#fff;
+ box-shadow:0 5px 0 rgba(0,0,0,.18);font-weight:bold;
+}
+.sound:active{transform:translateY(3px)}
+.sound strong{display:block;font-size:28px}
+.sound em{display:block;font-style:normal;font-size:22px}
+.sound small{font-size:14px;font-weight:normal}
+.big{font-size:90px;text-align:center}
+.word{font-size:38px;font-weight:bold;text-align:center;color:var(--purple)}
+
+/* quiz */
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+.answers .btn{margin:0;background:var(--purple);box-shadow:0 5px 0 #7355d6}
+.answers .btn.right{background:var(--green);box-shadow:0 5px 0 #1f9d68}
+.answers .btn.wrong{background:#ff8f8f;box-shadow:0 5px 0 #d46a6a}
+
+/* nav */
+nav{
+ position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;
+ background:#fff;border-top:5px solid var(--yellow);border-radius:26px 26px 0 0;
+ padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 0 rgba(0,0,0,.05);
+}
+nav button{
+ flex:1;border:0;background:none;font-family:inherit;font-size:13px;color:var(--muted);
+ padding:6px 2px;border-radius:18px;cursor:pointer;font-weight:bold;
+}
+nav button span{display:block;font-size:28px}
+nav button.active{background:#fff0c2;color:var(--orange)}
+footer{text-align:center;padding:10px 20px 20px;color:var(--muted);font-size:14px}
+
+.pop{position:fixed;top:-40px;font-size:30px;z-index:50;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🦉 SpeakMaster Kids<small>Let's speak English!</small></div>
+ <select id="accent" aria-label="Accent">
+  <option value="en-US">🇺🇸 American</option>
+  <option value="en-GB">🇬🇧 British</option>
+  <option value="en-AU">🇦🇺 Australian</option>
+ </select>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home">
+ <div class="card">
+  <div class="hero">
+   <div class="mascot">🦉</div>
+   <div style="flex:1;min-width:200px">
+    <h1>Hello, friend!</h1>
+    <p>I am Ollie the Owl. Let's talk and have fun together!</p>
+    <button class="btn orange" onclick="go('talk')">💬 Start Talking</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="grid">
+  <div class="stat s1"><b id="starCount">0</b>⭐ Stars</div>
+  <div class="stat s2"><b id="talkCount">0</b>💬 Talks done</div>
+  <div class="stat s3"><b id="soundCount">0</b>🔤 Sounds</div>
+  <div class="stat s4"><b id="wordCount">0</b>📚 Words</div>
+ </div>
+
+ <div class="card" style="margin-top:18px">
+  <h2 id="levelTitle">Level 1: Little Explorer</h2>
+  <div class="progress"><div id="overallProgress" style="width:0%"></div></div>
+  <p class="muted" id="progressText">Collect stars to grow!</p>
+ </div>
+
+ <div class="card">
+  <h2>🌟 Today's Challenge</h2>
+  <p>Can you say these two words? <b>Ship</b> 🚢 and <b>Sheep</b> 🐑</p>
+  <p class="muted">They sound a little different. Listen carefully!</p>
+  <button class="btn" onclick="say('ship',0.6)">🔊 Ship</button>
+  <button class="btn green" onclick="say('sheep',0.6)">🔊 Sheep</button>
+  <button class="btn purple" onclick="go('sounds')">Practice sounds</button>
+ </div>
+</section>
+
+<!-- TALK -->
+<section id="talk" class="hidden">
+ <div id="topicView">
+  <div class="card">
+   <h1>💬 Let's Talk!</h1>
+   <p class="muted">Pick a topic. Ollie speaks first, then it's your turn!</p>
+   <div class="grid" id="topicGrid"></div>
+  </div>
+ </div>
+
+ <div id="chatView" class="hidden">
+  <div class="card">
+   <button class="btn ghost" onclick="backToTopics()">⬅ Topics</button>
+   <h1 id="chatTitle"></h1>
+   <div class="chat" id="chat"></div>
+
+   <div class="practice hidden" id="practice">
+    <h3>🎤 Your turn! Say this:</h3>
+    <div class="target" id="targetSentence"></div>
+    <p class="muted" style="font-size:15px;margin:0 0 6px">Tip: tap any word to hear it.</p>
+    <button class="btn" onclick="listenTarget(0.85)">🔊 Listen</button>
+    <button class="btn purple" onclick="listenTarget(0.5)">🐢 Slow</button>
+    <button class="btn orange" id="micBtn" onclick="practiceSpeak()">🎤 Say it!</button>
+    <div class="status" id="status"></div>
+    <div class="result hidden" id="resultBox">
+     <div class="stars" id="starsLine"></div>
+     <div id="resultMsg"></div>
+     <div id="resultWords" class="target" style="font-size:22px"></div>
+    </div>
+    <button class="btn green hidden" id="nextBtn" onclick="nextLine()">Next ➡</button>
+    <button class="btn ghost" id="skipBtn" onclick="nextLine()">Skip</button>
+   </div>
+
+   <div class="result hidden" id="finishBox" style="text-align:center;background:#e6fff1">
+    <div class="big">🏆</div>
+    <h2>Great talking! You did it!</h2>
+    <button class="btn orange" onclick="restartTopic()">🔁 Again</button>
+    <button class="btn green" onclick="backToTopics()">More topics</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SOUNDS -->
+<section id="sounds" class="hidden">
+ <div class="card">
+  <h1>🔤 Sound Lab</h1>
+  <p class="muted">Tap a sound to see a word. Listen, then say it!</p>
+
+  <h2>Short sounds</h2><div class="sec" id="shortVowels"></div>
+  <h2>Long sounds</h2><div class="sec" id="longVowels"></div>
+  <h2>Gliding sounds</h2><div class="sec" id="diphthongs"></div>
+  <h2>Letter sounds</h2><div class="sec" id="consonants"></div>
+
+  <div class="result" id="soundInfo" style="text-align:center">👆 Tap a sound above.</div>
+ </div>
+</section>
+
+<!-- WORDS -->
+<section id="vocabulary" class="hidden">
+ <div class="card" style="text-align:center">
+  <h1>📚 Word Fun</h1>
+  <div class="big" id="vocabEmoji">🍎</div>
+  <div class="word" id="vocabWord">Apple</div>
+  <h3 id="vocabMeaning"></h3>
+  <p id="vocabExample" class="muted"></p>
+  <button class="btn" onclick="speakWord()">🔊 Listen</button>
+  <button class="btn orange" onclick="sayWord()">🎤 Say it!</button>
+  <button class="btn green" onclick="nextWord()">Next ➡</button>
+  <div class="status" id="wordStatus"></div>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+ <div class="card">
+  <h1>🎮 Fun Quiz</h1>
+  <p id="questionNumber" class="muted"></p>
+  <h2 id="question"></h2>
+  <div id="answers" class="answers"></div>
+  <div class="result" id="quizResult">Pick an answer!</div>
+  <button class="btn green" onclick="nextQuestion()">Next ➡</button>
+ </div>
+</section>
+
+</div>
+
+<footer>SpeakMaster Kids © 2026 · Ask a grown-up to help you with the microphone 🎤</footer>
+
+<nav>
+ <button class="active" data-page="home"><span>🏠</span>Home</button>
+ <button data-page="talk"><span>💬</span>Talk</button>
+ <button data-page="sounds"><span>🔤</span>Sounds</button>
+ <button data-page="vocabulary"><span>📚</span>Words</button>
+ <button data-page="quiz"><span>🎮</span>Quiz</button>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- progress ---------- */
+const KEY = "speakMasterKidsProgress";
+let progress = {stars:0, talks:{}, soundsDone:{}, wordsDone:{}};
+try{
+ const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+ if(saved) progress = Object.assign(progress, saved);
+}catch(e){}
+
+function save(){
+ try{localStorage.setItem(KEY, JSON.stringify(progress));}catch(e){}
+ updateDashboard();
+}
+const LEVELS = ["Little Explorer","Word Hunter","Speaking Star","Super Talker","English Champion"];
+function updateDashboard(){
+ $("starCount").textContent = progress.stars;
+ $("talkCount").textContent = Object.keys(progress.talks).length;
+ $("soundCount").textContent = Object.keys(progress.soundsDone).length;
+ $("wordCount").textContent = Object.keys(progress.wordsDone).length;
+ const lvl = Math.floor(progress.stars/15);
+ $("levelTitle").textContent = "Level "+(lvl+1)+": "+LEVELS[Math.min(lvl,LEVELS.length-1)];
+ const into = progress.stars % 15;
+ $("overallProgress").style.width = Math.round(into/15*100)+"%";
+ $("progressText").textContent = (15-into)+" more ⭐ to the next level!";
+}
+function addStars(n){
+ if(n<=0) return;
+ progress.stars += n;
+ save();
+}
+function confetti(){
+ const bits = ["⭐","🎉","✨","🌟","🎈"];
+ for(let i=0;i<22;i++){
+  const s=document.createElement("span");
+  s.className="pop";
+  s.textContent=bits[i%bits.length];
+  s.style.left=Math.random()*95+"vw";
+  s.style.animationDelay=(Math.random()*0.6)+"s";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),3200);
+ }
+}
+
+/* ---------- navigation ---------- */
+function showPage(id){
+ stopAll();
+ document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>
+  b.classList.toggle("active", b.dataset.page===id));
+ window.scrollTo(0,0);
+}
+function go(id){ showPage(id); }
+document.querySelectorAll("nav button").forEach(b=>
+ b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+/* ---------- speaking (text to speech) ---------- */
+let convToken = 0;
+function stopAll(){
+ convToken++;
+ try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){}
+}
+function say(text, rate){
+ return new Promise(resolve=>{
+  if(!window.speechSynthesis){ resolve(); return; }
+  try{
+   const u = new SpeechSynthesisUtterance(text);
+   u.lang = $("accent").value || "en-US";
+   u.rate = rate || 0.85;
+   u.pitch = 1.1;
+   let done = false;
+   const fin = ()=>{ if(!done){done=true; resolve();} };
+   u.onend = fin; u.onerror = fin;
+   setTimeout(fin, 9000);
+   speechSynthesis.cancel();
+   speechSynthesis.speak(u);
+  }catch(e){ resolve(); }
+ });
+}
+document.addEventListener("click", e=>{
+ const w = e.target.closest(".w");
+ if(w && w.dataset.w) say(w.dataset.w, 0.6);
+});
+
+/* ---------- listening (speech recognition) ---------- */
+let listening = false;
+async function listenOnce(){
+ if(listening) throw new Error("busy");
+ listening = true;
+ try{
+  const cap = window.Capacitor;
+  if(cap && cap.isNativePlatform && cap.isNativePlatform()){
+   const SR = cap.Plugins.SpeechRecognition;
+   if(!SR) throw new Error("Speech plugin not available in this build.");
+   const avail = await SR.available();
+   if(!avail.available) throw new Error("Speech recognition is not available on this phone. Please install or enable the Google app.");
+   const perm = await SR.requestPermissions();
+   if(perm.speechRecognition !== "granted") throw new Error("Please allow the microphone in Settings.");
+   const res = await SR.start({language:$("accent").value, maxResults:1, prompt:"Speak now", partialResults:false, popup:true});
+   return (res && res.matches && res.matches.length) ? res.matches[0] : "";
+  }
+  const SRc = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SRc) throw new Error("Speech recognition is not supported in this browser. Try Chrome.");
+  return await new Promise((resolve,reject)=>{
+   const rec = new SRc();
+   rec.lang = $("accent").value;
+   rec.interimResults = false;
+   rec.maxAlternatives = 1;
+   let got = false;
+   rec.onresult = ev => { got = true; resolve(ev.results[0][0].transcript); };
+   rec.onerror = ev => reject(new Error("Microphone problem: "+ev.error+". Please allow the microphone."));
+   rec.onend = () => { if(!got) resolve(""); };
+   rec.start();
+  });
+ } finally {
+  listening = false;
+ }
+}
+
+/* ---------- scoring ---------- */
+function cleanWord(t){ return t.toLowerCase().replace(/[^a-z0-9']/g,""); }
+function scoreSpeech(target, spoken){
+ const tokens = target.split(/\s+/);
+ const pool = spoken.toLowerCase().replace(/[^a-z0-9'\s]/g,"").split(/\s+/).filter(Boolean);
+ const flags = tokens.map(t=>{
+  const i = pool.indexOf(cleanWord(t));
+  if(i>-1){ pool.splice(i,1); return true; }
+  return false;
+ });
+ const pct = Math.round(flags.filter(Boolean).length / tokens.length * 100);
+ const stars = pct>=85 ? 3 : pct>=60 ? 2 : pct>=30 ? 1 : 0;
+ return {tokens, flags, pct, stars};
+}
+function fillWords(el, tokens, flags){
+ el.innerHTML = "";
+ tokens.forEach((t,i)=>{
+  const s = document.createElement("span");
+  s.className = "w" + (flags ? (flags[i] ? " ok" : " miss") : "");
+  s.dataset.w = cleanWord(t);
+  s.textContent = t;
+  el.appendChild(s);
+  el.appendChild(document.createTextNode(" "));
+ });
+}
+
+/* ---------- conversations ---------- */
+const topics = [
+ {id:"hello", emoji:"👋", title:"Hello!", color:"#ff7a59", lines:[
+  ["bot","Hello! How are you today?"],
+  ["me","I am fine, thank you."],
+  ["bot","Nice to meet you!"],
+  ["me","Nice to meet you too!"],
+  ["bot","Goodbye! See you soon."],
+  ["me","Goodbye! See you tomorrow."]]},
+ {id:"family", emoji:"👨‍👩‍👧", title:"My Family", color:"#3fa7ff", lines:[
+  ["bot","Who is this?"],
+  ["me","This is my mother."],
+  ["bot","Do you have a brother or a sister?"],
+  ["me","Yes, I have a little brother."],
+  ["bot","How old is he?"],
+  ["me","He is five years old."]]},
+ {id:"school", emoji:"🎒", title:"At School", color:"#34c98a", lines:[
+  ["bot","What is in your bag?"],
+  ["me","I have a book and a pencil."],
+  ["bot","Do you like school?"],
+  ["me","Yes, I like school."],
+  ["bot","What do you like to do?"],
+  ["me","I like drawing and music."]]},
+ {id:"food", emoji:"🍎", title:"Yummy Food", color:"#ff7eb6", lines:[
+  ["bot","Are you hungry?"],
+  ["me","Yes, I am hungry."],
+  ["bot","What do you want to eat?"],
+  ["me","I want an apple, please."],
+  ["bot","Here you are."],
+  ["me","Thank you very much!"]]},
+ {id:"animals", emoji:"🐶", title:"Animals", color:"#9b7bff", lines:[
+  ["bot","Look! What animal is this?"],
+  ["me","It is a big brown dog."],
+  ["bot","Can a dog run fast?"],
+  ["me","Yes, a dog can run fast."],
+  ["bot","Do you like animals?"],
+  ["me","I love animals!"]]},
+ {id:"play", emoji:"⚽", title:"Let's Play", color:"#f5a800", lines:[
+  ["bot","What color is your ball?"],
+  ["me","My ball is red."],
+  ["bot","Do you want to play?"],
+  ["me","Yes, let's play together!"],
+  ["bot","Great! You are my friend."],
+  ["me","Thank you, you are my friend too."]]}
+];
+
+let topic = null, step = 0, bestForLine = 0;
+
+function buildTopics(){
+ const g = $("topicGrid");
+ g.innerHTML = "";
+ topics.forEach((t,i)=>{
+  const b = document.createElement("button");
+  b.className = "topic";
+  b.style.background = t.color;
+  b.innerHTML = "<span>"+t.emoji+"</span>"+t.title+(progress.talks[t.id] ? "<small>✅ Done!</small>" : "<small>Tap to start</small>");
+  b.onclick = ()=>openTopic(i);
+  g.appendChild(b);
+ });
+}
+function openTopic(i){
+ topic = topics[i];
+ $("topicView").classList.add("hidden");
+ $("chatView").classList.remove("hidden");
+ restartTopic();
+}
+function restartTopic(){
+ stopAll();
+ step = 0;
+ $("chatTitle").textContent = topic.emoji+" "+topic.title;
+ $("chat").innerHTML = "";
+ $("finishBox").classList.add("hidden");
+ $("practice").classList.add("hidden");
+ advance();
+}
+function backToTopics(){
+ stopAll();
+ buildTopics();
+ $("chatView").classList.add("hidden");
+ $("topicView").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function addBubble(who, text){
+ const row = document.createElement("div");
+ row.className = "bubble "+who;
+ const av = document.createElement("div");
+ av.className = "av";
+ av.textContent = who==="bot" ? "🦉" : "🧒";
+ const tx = document.createElement("div");
+ tx.className = "txt";
+ tx.textContent = text;
+ if(who==="bot") tx.onclick = ()=>say(text,0.85);
+ row.appendChild(av); row.appendChild(tx);
+ $("chat").appendChild(row);
+ row.scrollIntoView({behavior:"smooth", block:"center"});
+ return tx;
+}
+async function advance(){
+ const token = ++convToken;
+ if(step >= topic.lines.length){ finishTopic(); return; }
+ const [who, text] = topic.lines[step];
+ if(who==="bot"){
+  $("practice").classList.add("hidden");
+  addBubble("bot", text);
+  await say(text, 0.85);
+  if(token !== convToken) return;
+  step++;
+  advance();
+ }else{
+  bestForLine = 0;
+  $("targetSentence").dataset.text = text;
+  fillWords($("targetSentence"), text.split(/\s+/), null);
+  $("resultBox").classList.add("hidden");
+  $("nextBtn").classList.add("hidden");
+  $("skipBtn").classList.remove("hidden");
+  $("status").textContent = "";
+  $("practice").classList.remove("hidden");
+  $("practice").scrollIntoView({behavior:"smooth", block:"center"});
+ }
+}
+function listenTarget(rate){ say($("targetSentence").dataset.text, rate); }
+
+async function practiceSpeak(){
+ const target = $("targetSentence").dataset.text;
+ $("status").textContent = "🎧 Listening... speak now!";
+ $("micBtn").disabled = true;
+ try{
+  const spoken = await listenOnce();
+  if(!spoken){
+   $("status").textContent = "I could not hear you. Try again! 🙂";
+  }else{
+   $("status").textContent = "";
+   showResult(target, spoken);
+  }
+ }catch(e){
+  $("status").textContent = e.message === "busy" ? "" : e.message;
+ }
+ $("micBtn").disabled = false;
+}
+function showResult(target, spoken){
+ const r = scoreSpeech(target, spoken);
+ $("resultBox").classList.remove("hidden");
+ $("starsLine").textContent = r.stars ? "⭐".repeat(r.stars) : "💪";
+ fillWords($("resultWords"), r.tokens, r.flags);
+ $("resultMsg").textContent =
+  r.stars===3 ? "Wow! Super speaking! 🎉" :
+  r.stars===2 ? "Great job! Try once more for 3 stars!" :
+  r.stars===1 ? "Good try! Tap the orange words to hear them." :
+                "Let's try again! Press 🎤 and speak loudly.";
+ if(r.stars > bestForLine){
+  addStars(r.stars - bestForLine);
+  bestForLine = r.stars;
+ }
+ if(r.stars===3) confetti();
+ $("nextBtn").classList.remove("hidden");
+}
+function nextLine(){
+ const text = $("targetSentence").dataset.text;
+ $("practice").classList.add("hidden");
+ addBubble("me", text + (bestForLine ? "  "+"⭐".repeat(bestForLine) : ""));
+ step++;
+ advance();
+}
+function finishTopic(){
+ $("practice").classList.add("hidden");
+ progress.talks[topic.id] = true;
+ save();
+ addStars(2);
+ confetti();
+ $("finishBox").classList.remove("hidden");
+ $("finishBox").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+/* ---------- sounds ---------- */
+const phonetics = {
+ shortVowels:[["ɪ","ship"],["e","bed"],["æ","cat"],["ʌ","cup"],["ɒ","hot"],["ʊ","book"],["ə","about"]],
+ longVowels:[["iː","sheep"],["ɑː","car"],["ɔː","door"],["uː","food"],["ɜː","bird"]],
+ diphthongs:[["eɪ","day"],["aɪ","my"],["ɔɪ","boy"],["əʊ","go"],["aʊ","now"],["ɪə","near"],["eə","hair"],["ʊə","pure"]],
+ consonants:[["p","pen"],["b","bad"],["t","tea"],["d","dog"],["k","cat"],["g","go"],["f","fish"],["v","van"],
+  ["θ","think"],["ð","this"],["s","sun"],["z","zoo"],["ʃ","she"],["ʒ","vision"],["h","hat"],["tʃ","chair"],
+  ["dʒ","job"],["m","man"],["n","no"],["ŋ","sing"],["l","leg"],["r","red"],["j","yes"],["w","wet"]]
+};
+const emojiFor = {ship:"🚢",bed:"🛏️",cat:"🐱",cup:"🥤",hot:"🔥",book:"📖",sheep:"🐑",car:"🚗",door:"🚪",food:"🍲",
+ bird:"🐦",day:"☀️",my:"🙋",boy:"👦",go:"🚶",now:"⏰",near:"📍",hair:"💇",pure:"✨",pen:"🖊️",bad:"👎",tea:"🍵",
+ dog:"🐶",fish:"🐟",van:"🚐",think:"💭",this:"👉",sun:"🌞",zoo:"🦓",she:"👧",vision:"👀",hat:"🎩",chair:"💺",
+ job:"💼",man:"👨",no:"🙅",sing:"🎤",leg:"🦵",red:"🔴",yes:"👍",wet:"💦",about:"🤔"};
+const soundColors = ["#ff7a59","#3fa7ff","#34c98a","#9b7bff","#ff7eb6","#f5a800"];
+
+function loadSounds(id, data){
+ const box = $(id);
+ box.innerHTML = "";
+ data.forEach(([symbol, word], i)=>{
+  const d = document.createElement("div");
+  d.className = "sound";
+  d.style.background = soundColors[i % soundColors.length];
+  d.innerHTML = "<strong></strong><em></em><small></small>";
+  d.querySelector("strong").textContent = symbol;
+  d.querySelector("em").textContent = emojiFor[word] || "";
+  d.querySelector("small").textContent = word;
+  d.onclick = ()=>selectSound(symbol, word);
+  box.appendChild(d);
+ });
+}
+let currentSound = null;
+function selectSound(symbol, word){
+ currentSound = {symbol, word};
+ const info = $("soundInfo");
+ info.innerHTML = "";
+ const big = document.createElement("div");
+ big.className = "big";
+ big.textContent = emojiFor[word] || "🔤";
+ const h = document.createElement("h2");
+ h.textContent = "/"+symbol+"/  as in  "+word;
+ const st = document.createElement("div");
+ st.className = "status"; st.id = "soundStatus";
+ const b1 = document.createElement("button");
+ b1.className = "btn"; b1.textContent = "🔊 Listen";
+ b1.onclick = ()=>say(word, 0.6);
+ const b2 = document.createElement("button");
+ b2.className = "btn orange"; b2.textContent = "🎤 Say it!";
+ b2.onclick = sayCurrentSound;
+ info.append(big, h, b1, b2, st);
+ say(word, 0.6);
+}
+async function sayCurrentSound(){
+ if(!currentSound) return;
+ const st = $("soundStatus");
+ st.textContent = "🎧 Listening...";
+ try{
+  const spoken = await listenOnce();
+  if(!spoken){ st.textContent = "I could not hear you. Try again! 🙂"; return; }
+  const ok = scoreSpeech(currentSound.word, spoken).pct >= 100;
+  if(ok){
+   st.textContent = "Perfect! ⭐";
+   if(!progress.soundsDone[currentSound.symbol]){
+    progress.soundsDone[currentSound.symbol] = true;
+    addStars(1);
+   }
+   confetti();
+  }else{
+   st.textContent = "I heard \""+spoken+"\". Listen and try again!";
+  }
+ }catch(e){ st.textContent = e.message === "busy" ? "" : e.message; }
+}
+
+/* ---------- words ---------- */
+const words = [
+ ["Apple","🍎","A round fruit. It can be red or green.","I eat an apple."],
+ ["Banana","🍌","A long yellow fruit.","Monkeys love bananas."],
+ ["Cat","🐱","A small pet. It says meow.","The cat is sleeping."],
+ ["Dog","🐶","A friendly pet. It says woof.","My dog can run fast."],
+ ["Elephant","🐘","A very big animal with a long nose.","The elephant is big."],
+ ["Fish","🐟","It lives in the water.","The fish can swim."],
+ ["Ball","⚽","We kick it or throw it.","I play with a ball."],
+ ["Sun","☀️","It is bright and warm in the sky.","The sun is hot."],
+ ["Tree","🌳","It is tall. It has leaves.","The tree is green."],
+ ["Book","📖","We read it.","I read a book."],
+ ["House","🏠","A home where we live.","This is my house."],
+ ["Happy","😊","Feeling good and smiling.","I am happy today."]
+];
+let wordIndex = 0;
+function showWord(){
+ const w = words[wordIndex];
+ $("vocabEmoji").textContent = w[1];
+ $("vocabWord").textContent = w[0];
+ $("vocabMeaning").textContent = w[2];
+ $("vocabExample").textContent = "“"+w[3]+"”";
+ $("wordStatus").textContent = "";
+}
+function nextWord(){ wordIndex = (wordIndex+1) % words.length; showWord(); }
+function speakWord(){ say(words[wordIndex][0], 0.6); }
+async function sayWord(){
+ const w = words[wordIndex][0];
+ $("wordStatus").textContent = "🎧 Listening...";
+ try{
+  const spoken = await listenOnce();
+  if(!spoken){ $("wordStatus").textContent = "I could not hear you. Try again! 🙂"; return; }
+  if(scoreSpeech(w, spoken).pct >= 100){
+   $("wordStatus").textContent = "Perfect! ⭐";
+   if(!progress.wordsDone[w]){ progress.wordsDone[w] = true; addStars(1); }
+   confetti();
+  }else{
+   $("wordStatus").textContent = "I heard \""+spoken+"\". Tap 🔊 and try again!";
+  }
+ }catch(e){ $("wordStatus").textContent = e.message === "busy" ? "" : e.message; }
+}
+
+/* ---------- quiz ---------- */
+const questions = [
+ {q:"🐱 Which word is this animal?", a:["Dog","Cat","Fish","Bird"], correct:1},
+ {q:"Which word has the long 'ee' sound like in 'sheep'?", a:["Ship","Sheep","Sit","Bit"], correct:1},
+ {q:"What do we say in the morning? ☀️", a:["Good night","Goodbye","Good morning","Sorry"], correct:2},
+ {q:"Which sentence is correct?", a:["She go to school.","She goes to school.","She going school.","She gone school."], correct:1},
+ {q:"What is the opposite of 'big'? 🐘", a:["Small","Tall","Fast","Happy"], correct:0},
+ {q:"What do we say when someone helps us? 🤝", a:["Hello","Please","Thank you","Goodbye"], correct:2}
+];
+let questionIndex = 0, quizScore = 0, answered = false;
+function loadQuestion(){
+ const q = questions[questionIndex];
+ $("questionNumber").textContent = "Question "+(questionIndex+1)+" of "+questions.length;
+ $("question").textContent = q.q;
+ $("quizResult").textContent = "Pick an answer!";
+ answered = false;
+ const box = $("answers");
+ box.innerHTML = "";
+ q.a.forEach((txt,i)=>{
+  const b = document.createElement("button");
+  b.className = "btn";
+  b.textContent = txt;
+  b.onclick = ()=>answerQuestion(i, b);
+  box.appendChild(b);
+ });
+}
+function answerQuestion(i, btn){
+ if(answered) return;
+ answered = true;
+ const correct = questions[questionIndex].correct;
+ const btns = $("answers").children;
+ if(i === correct){
+  quizScore++;
+  btn.classList.add("right");
+  addStars(1);
+  $("quizResult").textContent = "Yes! Great job! 🎉";
+  confetti();
+ }else{
+  btn.classList.add("wrong");
+  btns[correct].classList.add("right");
+  $("quizResult").textContent = "Nice try! The answer is: "+questions[questionIndex].a[correct];
+ }
+}
+let quizDone = false;
+function nextQuestion(){
+ if(quizDone){ quizDone = false; loadQuestion(); return; }
+ if(!answered){ $("quizResult").textContent = "Please pick an answer first! 🙂"; return; }
+ questionIndex++;
+ if(questionIndex >= questions.length){
+  $("question").textContent = "Quiz finished! 🏆";
+  $("questionNumber").textContent = "You got "+quizScore+" out of "+questions.length;
+  $("answers").innerHTML = "";
+  $("quizResult").textContent = "Well done! Press Next to play again.";
+  if(quizScore === questions.length) confetti();
+  questionIndex = 0; quizScore = 0; quizDone = true;
+  return;
+ }
+ loadQuestion();
+}
+
+/* ---------- start ---------- */
+loadSounds("shortVowels", phonetics.shortVowels);
+loadSounds("longVowels", phonetics.longVowels);
+loadSounds("diphthongs", phonetics.diphthongs);
+loadSounds("consonants", phonetics.consonants);
+buildTopics();
+updateDashboard();
+showWord();
+loadQuestion();
+
+</script>
+</body>
+</html>
